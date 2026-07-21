@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parquímetro das Fadas 🧚</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="ceu-noturno" aria-hidden="true">
+    <div class="brilho brilho1"></div>
+    <div class="brilho brilho2"></div>
+    <div class="brilho brilho3"></div>
+    <div class="brilho brilho4"></div>
+  </div>
+
+  <main class="clareira">
+
+    <header class="cabecalho">
+      <p class="selo">bosque encantado · vaga nº 07</p>
+      <h1>Parquímetro das Fadas</h1>
+      <p class="subtitulo">Deposite moedinhas de luz e descubra quanto tempo sua carruagem-cogumelo pode ficar estacionada.</p>
+    </header>
+
+    <section class="cogumelo" aria-label="Parquímetro">
+      <svg class="cogumelo-svg" viewBox="0 0 200 220" aria-hidden="true">
+        <ellipse cx="100" cy="205" rx="14" ry="8" fill="#0f1a15" opacity="0.35"></ellipse>
+        <rect x="90" y="120" width="20" height="75" rx="8" fill="#8a6b52"></rect>
+        <path d="M20 120 C20 60 60 20 100 20 C140 20 180 60 180 120 C180 140 160 145 100 145 C40 145 20 140 20 120 Z" fill="url(#chapeuGradiente)"></path>
+        <circle cx="60" cy="90" r="9" fill="#fdf6e3" opacity="0.85"></circle>
+        <circle cx="110" cy="70" r="6" fill="#fdf6e3" opacity="0.7"></circle>
+        <circle cx="140" cy="100" r="7" fill="#fdf6e3" opacity="0.8"></circle>
+        <circle cx="85" cy="115" r="5" fill="#fdf6e3" opacity="0.6"></circle>
+        <circle id="pontoLuz" cx="100" cy="132" r="6" fill="#f4d06f"></circle>
+        <defs>
+          <linearGradient id="chapeuGradiente" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e8809a"></stop>
+            <stop offset="100%" stop-color="#c94f72"></stop>
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <form id="formParquimetro" class="painel" novalidate>
+        <label for="valorPago">Quanto de pó de fada você tem? (R$)</label>
+        <input
+          type="number"
+          id="valorPago"
+          name="valorPago"
+          inputmode="decimal"
+          step="0.01"
+          min="0"
+          placeholder="ex: 3,50"
+          autocomplete="off"
+        >
+        <button type="submit">Consultar tempo mágico</button>
+
+        <div id="resultado" class="resultado" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <footer class="rodape">
+      <p>Regras da clareira: abaixo de R$1,00 as fadas não abrem o portal. Qualquer valor a mais vira troco em pozinho de luz. ✨</p>
+    </footer>
+
+  </main>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
